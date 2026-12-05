@@ -113,7 +113,6 @@ code {
   background: var(--code-bg);
 }
 
-/* Global page reset */
 
 * {
     box-sizing: border-box;
@@ -140,10 +139,6 @@ body {
 }
 
 
-/* ================================
-   MOBILE RESPONSIVE FIXES
-================================ */
-
 @media (max-width: 768px) {
 
   html,
@@ -160,26 +155,22 @@ body {
     box-sizing: border-box;
   }
 
-  /* General page containers */
   main,
   section,
   .page-container {
     max-width: 100% !important;
   }
 
-  /* Tables */
   table {
     min-width: 650px;
   }
 
-  /* Allow tables to scroll horizontally instead of squeezing */
   .table-container {
     width: 100%;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
 
-  /* Long URLs / text */
   a,
   td,
   p {
@@ -187,14 +178,12 @@ body {
     word-break: normal;
   }
 
-  /* Buttons */
   button {
     max-width: 100%;
   }
 
 }
 
-/* Small phones */
 @media (max-width: 480px) {
 
   h1 {
@@ -216,10 +205,6 @@ body {
   }
 
 }
-
-/* =========================================
-   THREAT ANALYTICS
-========================================= */
 
 .analytics-container {
     width: 100%;
@@ -283,9 +268,6 @@ body {
 }
 
 
-/* =========================================
-   TABLET
-========================================= */
 
 @media (max-width: 900px) {
 
@@ -296,10 +278,6 @@ body {
 
 }
 
-
-/* =========================================
-   MOBILE
-========================================= */
 
 @media (max-width: 600px) {
 

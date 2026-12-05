@@ -1,9 +1,11 @@
+
 import os
 from dotenv import load_dotenv
 from sqlalchemy.engine import URL
 from datetime import timedelta
 
 load_dotenv()
+
 
 class Config:
 
@@ -17,16 +19,21 @@ class Config:
         username=os.getenv("DB_USER"),
         password=os.getenv("DB_PASSWORD"),
         host=os.getenv("DB_HOST"),
-        port=int(os.getenv("DB_PORT")),
-        database=os.getenv("DB_NAME")
+        port=int(os.getenv("DB_PORT", "4000")),
+        database=os.getenv("DB_NAME"),
+        query={
+            "ssl_ca": os.getenv(
+                "DB_SSL_CA",
+                "/etc/ssl/certs/ca-certificates.crt"
+            ),
+            "ssl_verify_cert": "true",
+            "ssl_verify_identity": "true"
+        }
     )
 
     SQLALCHEMY_ENGINE_OPTIONS = {
-        "connect_args": {
-            "ssl": {
-                "ca": os.path.join(os.path.dirname(__file__), "ca.pem")
-            }
-        }
+        "pool_pre_ping": True,
+        "pool_recycle": 300
     }
 
     SQLALCHEMY_TRACK_MODIFICATIONS = False
